@@ -1,7 +1,3 @@
-# Web version of the app (the Android APK is built by GitHub Actions).
+# This app is not deployed to Netlify. "exit 0" tells Netlify to skip every build.
 [build]
-  command = "npm run build"
-  publish = "dist"
-
-[build.environment]
-  NODE_VERSION = "24"
+  ignore = "exit 0"
