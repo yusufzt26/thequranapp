@@ -7,6 +7,8 @@ import TajweedLegend from './components/TajweedLegend';
 import Beginner from './components/Beginner';
 import './App.css';
 
+export const MAKER = 'Afrin Yusuf Dharwad';
+
 const WORD_LANGS = [
   { code: 'en', name: 'English' },
   { code: 'ur', name: 'Urdu' },
@@ -76,6 +78,7 @@ export default function App() {
               <option value="model">Quran speech model (downloads ~40 MB, beta)</option>
             </select>
           </label>
+          <p className="about">Quran Learning app, made by <strong>{MAKER}</strong>.</p>
           <label>Word meanings in
             <select value={settings.wordLang} onChange={(e) => set({ wordLang: e.target.value })}>
               {WORD_LANGS.map((l) => <option key={l.code} value={l.code}>{l.name}</option>)}
@@ -102,6 +105,7 @@ export default function App() {
       )}
 
       <footer className="credits">
+        <p className="maker">Made by <strong>{MAKER}</strong></p>
         Text, word-by-word data and translations: <a href="https://quran.com" target="_blank" rel="noreferrer">Quran.com</a> API.
         Verse audio: <a href="https://everyayah.com" target="_blank" rel="noreferrer">EveryAyah.com</a>.
         Recitation checking: Tarteel whisper-tiny-ar-quran (runs on your device).

@@ -40,6 +40,7 @@ export default function Beginner({ onOpenQuran }) {
     <main className="beginner">
       <section className="intro">
         <h1>Start from Alif</h1>
+        <p className="maker-intro">Quran Learning, by Afrin Yusuf Dharwad</p>
         <p>New to reading Arabic? Work through these lessons in order, like a Qaida. Tap any letter or syllable to hear it, and say it out loud after it.</p>
         <p className="stat">{doneCount} of {LESSONS.length} lessons done</p>
       </section>

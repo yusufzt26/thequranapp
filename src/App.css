@@ -132,3 +132,6 @@ button.danger { background:var(--bad); color:#fff; border-color:var(--bad); }
 .verdict strong { font-size:1.4rem; }
 .stars { font-size:2rem; letter-spacing:.2rem; color:#d9d4c7; }
 .stars .on { color:#f2a900; }
+.maker { font-size:.9rem; color:var(--green); margin:0 0 .4rem; }
+.maker-intro { color:var(--green) !important; font-weight:600; margin-top:-.2rem !important; }
+.about { font-size:.85rem; color:var(--ink); margin:.6rem 0; }
