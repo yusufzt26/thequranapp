@@ -35,3 +35,14 @@ export async function arabicVoiceAvailable() {
 export function installArabicVoice() {
   if (Capacitor.isNativePlatform()) TextToSpeech.openInstall().catch(() => {});
 }
+
+export async function speakFeedback(text) {
+  try {
+    if (Capacitor.isNativePlatform()) {
+      await TextToSpeech.speak({ text, lang: 'en-US', rate: 1 });
+    } else if ('speechSynthesis' in window) {
+      speechSynthesis.cancel();
+      speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+    }
+  } catch { /* feedback voice is optional */ }
+}

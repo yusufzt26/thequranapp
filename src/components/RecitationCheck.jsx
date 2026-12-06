@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { startRecording } from '../lib/recorder';
 import { transcribe, preloadAsr, onAsrStatus } from '../lib/asr';
 import { phoneSpeechSupported, phoneSpeechReady, startPhoneListening } from '../lib/phoneSpeech';
-import { compareRecitation } from '../lib/compare';
+import { compareRecitation, rating } from '../lib/compare';
+import { speakFeedback } from '../lib/speak';
 import { MASTERED } from '../lib/store';
 
 export default function RecitationCheck({ verse, engine, onResult, onClose, onPlayCorrect }) {
@@ -36,9 +37,12 @@ export default function RecitationCheck({ verse, engine, onResult, onClose, onPl
   const finish = (text) => {
     setHeard(text);
     const r = compareRecitation(verse.words.map((w) => w.plain), text);
+    r.rating = rating(r.score, r.words.filter((w) => w.status !== 'correct').length);
+    if (!text.trim()) r.rating = { marks: 1, title: 'I could not hear you.', say: 'I could not hear you. Please recite a bit louder.' };
     setResult(r);
     onResult(r);
     setState('done');
+    speakFeedback(r.rating.say);
   };
 
   const start = async () => {
@@ -115,9 +119,14 @@ export default function RecitationCheck({ verse, engine, onResult, onClose, onPl
       {err && <p className="error">{err}</p>}
       {result && (
         <div className="result">
-          <p className={`score ${result.score >= MASTERED ? 'good' : ''}`}>
-            {result.score >= MASTERED ? 'Excellent! ' : ''}Score: {result.score}%
-          </p>
+          <div className={`verdict m${result.rating.marks}`}>
+            <div className="stars" aria-label={`${result.rating.marks} out of 5`}>
+              {[1, 2, 3, 4, 5].map((i) => <span key={i} className={i <= result.rating.marks ? 'on' : ''}>★</span>)}
+            </div>
+            <strong>{result.rating.marks} / 5</strong>
+            <p>{result.rating.title}</p>
+            <small>{result.score}% of words matched{result.score >= MASTERED ? ' · verse mastered ✓' : ''}</small>
+          </div>
           {!heard.trim() && <p className="error small">Nothing was recognised. Hold the phone closer, recite a bit louder, and make sure the microphone is allowed.</p>}
           <p className="small">
             <span className="key correct">correct</span> <span className="key close">almost</span>{' '}

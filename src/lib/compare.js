@@ -103,3 +103,12 @@ export function compareRecitation(expectedWords, heardText) {
   const score = n ? Math.round((points / n) * 100) : 0;
   return { words, extra, score };
 }
+
+// 1-5 marks and a plain verdict for a recitation score (0-100).
+export function rating(score, wrongCount) {
+  if (score >= 95) return { marks: 5, title: 'Excellent! Your recitation is correct.', say: 'Excellent! Five out of five. Your recitation is correct.' };
+  if (score >= 80) return { marks: 4, title: 'Very good, almost correct.', say: `Very good. Four out of five. Check ${wrongCount === 1 ? 'one word' : wrongCount + ' words'}.` };
+  if (score >= 60) return { marks: 3, title: 'Good, but some words need work.', say: 'Good. Three out of five. Some words need practice.' };
+  if (score >= 35) return { marks: 2, title: 'Not correct yet. Keep practising.', say: 'Two out of five. Listen to the verse again and try once more.' };
+  return { marks: 1, title: 'Not matching this verse yet.', say: 'One out of five. Listen to the verse first, then recite it again slowly.' };
+}

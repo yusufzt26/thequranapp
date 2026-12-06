@@ -125,3 +125,10 @@ button.danger { background:var(--bad); color:#fff; border-color:var(--bad); }
 .meter { display:block; height:8px; background:#eee; border-radius:4px; overflow:hidden; max-width:260px; }
 .meter i { display:block; height:100%; background:var(--ok); transition:width .1s; }
 .live { font-family:"Amiri Quran","Scheherazade New",serif; font-size:1.4rem; background:#f3f8f5; border-radius:10px; padding:.3rem .7rem; margin:0; }
+.verdict { border-radius:14px; padding:.8rem 1rem; margin:.6rem 0; text-align:center; background:#fdecec; border:1px solid #f3c0c0; }
+.verdict.m3 { background:#fff6e0; border-color:#f0d48a; }
+.verdict.m4, .verdict.m5 { background:#e7f5ea; border-color:#a9d9b4; }
+.verdict p { margin:.2rem 0; font-size:1.1rem; font-weight:600; }
+.verdict strong { font-size:1.4rem; }
+.stars { font-size:2rem; letter-spacing:.2rem; color:#d9d4c7; }
+.stars .on { color:#f2a900; }
