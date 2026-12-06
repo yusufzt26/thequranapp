@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { getChapters, getChapterVerses, getTranslations, RECITERS } from './lib/quranApi';
 import { useLocalState, useProgress } from './lib/store';
+import { phoneSpeechSupported } from './lib/phoneSpeech';
 import VerseCard from './components/VerseCard';
 import TajweedLegend from './components/TajweedLegend';
 import Beginner from './components/Beginner';
@@ -30,6 +31,7 @@ export default function App() {
     showTransliteration: false,
     wordByWord: false,
     tajweed: false,
+    checker: phoneSpeechSupported() ? 'phone' : 'model',
   });
   const [error, setError] = useState(null);
   const progress = useProgress();
@@ -66,6 +68,12 @@ export default function App() {
               {translations.map((t) => (
                 <option key={t.id} value={t.id}>{t.language}: {t.name}</option>
               ))}
+            </select>
+          </label>
+          <label>Recitation checker
+            <select value={settings.checker} onChange={(e) => set({ checker: e.target.value })}>
+              {phoneSpeechSupported() && <option value="phone">Phone speech recognition (fast, recommended)</option>}
+              <option value="model">Quran speech model (downloads ~40 MB, beta)</option>
             </select>
           </label>
           <label>Word meanings in

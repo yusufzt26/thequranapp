@@ -3,6 +3,8 @@
 import { pipeline, env } from '@huggingface/transformers';
 
 env.allowLocalModels = false;
+// Android WebView has no SharedArrayBuffer: run the WASM backend single-threaded.
+if (env.backends?.onnx?.wasm) env.backends.onnx.wasm.numThreads = 1;
 const MODEL = 'omartariq612/whisper-tiny-ar-quran-onnx';
 let asrPromise = null;
 

@@ -107,6 +107,7 @@ export default function VerseCard({ verse, settings, playing, onPlay, onEnded, m
       {checking && (
         <RecitationCheck
           verse={verse}
+          engine={settings.checker}
           onResult={(r) => { setResult(r); onScore(r.score); }}
           onClose={() => { setChecking(false); setResult(null); }}
           onPlayCorrect={(i) => playWord(verse.words[i]?.audio)}

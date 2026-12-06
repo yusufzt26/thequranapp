@@ -121,3 +121,7 @@ button.danger { background:var(--bad); color:#fff; border-color:var(--bad); }
 .big-letter { line-height:1.6; height:9rem; display:flex; align-items:center; justify-content:center; }
 .letter-grid button { line-height:1.5; padding:.3rem .2rem .5rem; }
 .reader-head > button { white-space:nowrap; flex:none; }
+.recording { display:flex; flex-direction:column; gap:.3rem; margin-top:.5rem; }
+.meter { display:block; height:8px; background:#eee; border-radius:4px; overflow:hidden; max-width:260px; }
+.meter i { display:block; height:100%; background:var(--ok); transition:width .1s; }
+.live { font-family:"Amiri Quran","Scheherazade New",serif; font-size:1.4rem; background:#f3f8f5; border-radius:10px; padding:.3rem .7rem; margin:0; }
