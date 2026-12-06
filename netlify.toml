@@ -1,0 +1,7 @@
+# Web version of the app (the Android APK is built by GitHub Actions).
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
