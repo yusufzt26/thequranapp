@@ -3,6 +3,7 @@ import { getChapters, getChapterVerses, getTranslations, RECITERS } from './lib/
 import { useLocalState, useProgress } from './lib/store';
 import VerseCard from './components/VerseCard';
 import TajweedLegend from './components/TajweedLegend';
+import Beginner from './components/Beginner';
 import './App.css';
 
 const WORD_LANGS = [
@@ -19,6 +20,7 @@ export default function App() {
   const [chapters, setChapters] = useState([]);
   const [translations, setTranslations] = useState([]);
   const [chapterId, setChapterId] = useLocalState('chapter', null);
+  const [mode, setMode] = useLocalState('mode', 'beginner');
   const [settings, setSettings] = useLocalState('settings', {
     reciter: RECITERS[0].id,
     translationId: 20,
@@ -42,7 +44,10 @@ export default function App() {
   return (
     <div className="app">
       <header className="top">
-        <button className="brand" onClick={() => setChapterId(null)}>Quran Learning</button>
+        <nav className="tabs">
+          <button className={mode === 'beginner' ? 'on' : ''} onClick={() => setMode('beginner')}>Start from Alif</button>
+          <button className={mode === 'quran' ? 'on' : ''} onClick={() => { setMode('quran'); if (mode === 'quran') setChapterId(null); }}>Quran</button>
+        </nav>
         <details className="settings">
           <summary>Settings</summary>
           <label>Reciter
@@ -73,7 +78,9 @@ export default function App() {
 
       {error && <p className="error">Could not reach the Quran data service: {error}. Check your connection and reload.</p>}
 
-      {!chapterId ? (
+      {mode === 'beginner' ? (
+        <Beginner onOpenQuran={() => { setChapterId(1); setMode('quran'); window.scrollTo(0, 0); }} />
+      ) : !chapterId ? (
         <SurahList chapters={chapters} progress={progress} onPick={setChapterId} />
       ) : (
         <Reader

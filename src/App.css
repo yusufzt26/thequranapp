@@ -74,3 +74,50 @@ button.danger { background:var(--bad); color:#fff; border-color:var(--bad); }
 .credits { margin-top:2rem; font-size:.75rem; color:var(--muted); text-align:center; line-height:1.6; }
 .credits a { color:var(--green); }
 @media (max-width:600px) { .arabic { font-size:1.65rem; } .toolbar { top:3.2rem; } }
+.tabs { display:flex; gap:.3rem; }
+.tabs button { font-weight:600; }
+.notice { background:#fff6e0; border:1px solid #f0d48a; border-radius:12px; padding:.6rem .8rem; }
+.lessons { list-style:none; padding:0; display:grid; gap:.5rem; }
+.lessons button { width:100%; display:flex; align-items:center; gap:.7rem; border-radius:12px; padding:.7rem; text-align:left; }
+.lessons button.done .num { background:var(--green); color:#fff; }
+.lesson-done { margin:1.5rem 0; text-align:center; }
+.letter-card { display:flex; gap:1rem; background:#fff; border:1px solid var(--line); border-radius:16px; padding:1rem; align-items:center; flex-wrap:wrap; }
+.big-letter { font-family:"Amiri Quran","Scheherazade New",serif; font-size:6rem; line-height:1.3; width:8rem; text-align:center; color:var(--green); }
+.letter-info { flex:1; min-width:200px; }
+.letter-info h3 { margin:.2rem 0; }
+.letter-info h3 span[lang] { font-family:"Amiri Quran",serif; font-weight:400; margin-left:.4rem; }
+.letter-info p { margin:.3rem 0; }
+.tag { font-size:.7rem; background:#fde8e8; color:var(--bad); padding:.1rem .45rem; border-radius:999px; vertical-align:middle; }
+.letter-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(3.4rem,1fr)); gap:.4rem; margin:1rem 0; }
+.letter-grid button { font-family:"Amiri Quran","Scheherazade New",serif; font-size:1.8rem; border-radius:12px; padding:.2rem; line-height:1.8; }
+.letter-grid button.active { background:var(--green); color:#fff; }
+.forms { width:100%; border-collapse:collapse; background:#fff; border-radius:12px; overflow:hidden; }
+.forms th, .forms td { border-bottom:1px solid var(--line); padding:.3rem .4rem; text-align:center; font-size:.85rem; }
+.forms .ar-cell { font-family:"Amiri Quran","Scheherazade New",serif; font-size:1.7rem; }
+.forms tr { cursor:pointer; }
+.intro-cards { display:grid; gap:.5rem; margin-bottom:.8rem; }
+.intro-card { display:flex; gap:.8rem; align-items:center; background:#fff; border:1px solid var(--line); border-radius:14px; padding:.6rem .9rem; cursor:pointer; }
+.intro-card p { margin:.2rem 0; font-size:.9rem; }
+.big-mark { font-family:"Amiri Quran","Scheherazade New",serif; font-size:2.6rem; color:var(--green); min-width:3.5rem; text-align:center; }
+.drill { display:grid; gap:.4rem; margin-top:.8rem; }
+.drill-row { display:flex; gap:.4rem; align-items:stretch; direction:rtl; }
+.row-play { border-radius:10px; padding:0 .6rem; }
+.syll { flex:1; border-radius:12px; display:flex; flex-direction:column; align-items:center; padding:.2rem; }
+.syll span { font-family:"Amiri Quran","Scheherazade New",serif; font-size:1.9rem; line-height:1.9; }
+.syll small { color:var(--green); direction:ltr; }
+.quiz { background:#fff; border:1px solid var(--line); border-radius:16px; padding:1rem; }
+.q { font-size:1.1rem; }
+.quiz-options { display:grid; grid-template-columns:repeat(4,1fr); gap:.5rem; margin:.8rem 0; }
+.quiz-options button { font-family:"Amiri Quran","Scheherazade New",serif; font-size:2.4rem; border-radius:14px; line-height:1.8; }
+.quiz-options .right { background:var(--ok); color:#fff; border-color:var(--ok); }
+.quiz-options .wrongpick { background:var(--bad); color:#fff; border-color:var(--bad); }
+.first-words { display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:.5rem; direction:rtl; margin:.8rem 0; }
+.fw { background:#fff; border:1px solid var(--line); border-radius:12px; padding:.5rem; display:flex; flex-direction:column; align-items:center; gap:.2rem; }
+.fw .w-ar { font-family:"Amiri Quran","Scheherazade New",serif; font-size:1.8rem; line-height:2; }
+.fw em { color:var(--green); font-style:normal; direction:ltr; }
+.fw small { color:var(--muted); direction:ltr; text-align:center; }
+.reader-head { position:relative; z-index:2; }
+.big-letter, .letter-grid button, .syll span, .quiz-options button, .big-mark { overflow:hidden; }
+.big-letter { line-height:1.6; height:9rem; display:flex; align-items:center; justify-content:center; }
+.letter-grid button { line-height:1.5; padding:.3rem .2rem .5rem; }
+.reader-head > button { white-space:nowrap; flex:none; }
