@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Quran Learning</string>
+    <string name="title_activity_main">Quran Learning</string>
+    <string name="package_name">com.quranlearning.app</string>
+    <string name="custom_url_scheme">com.quranlearning.app</string>
+</resources>

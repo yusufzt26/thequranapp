@@ -1,0 +1,6 @@
+{
+  "appId": "com.quranlearning.app",
+  "appName": "Quran Learning",
+  "webDir": "dist",
+  "android": { "allowMixedContent": false }
+}
