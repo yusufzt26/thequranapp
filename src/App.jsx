@@ -7,7 +7,7 @@ import TajweedLegend from './components/TajweedLegend';
 import Beginner from './components/Beginner';
 import './App.css';
 
-export const MAKER = 'Afrin Yusuf Dharwad';
+export const MAKER = 'M.Yusuf';
 export const DEDICATION = 'In loving memory of Late Mr. Ayub Khan Pathan';
 
 const WORD_LANGS = [
